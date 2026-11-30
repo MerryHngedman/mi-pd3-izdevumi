@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Izdevumu uzskaite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">Personīgā finanšu uzskaite</p>
+      <h1>Izdevumu uzskaite</h1>
+    </header>
+
+    <section class="card" aria-labelledby="pievienot-virsraksts">
+      <h2 id="pievienot-virsraksts">Pievienot izdevumu</h2>
+      <form id="izdevumu-forma" novalidate>
+        <div class="form-grid">
+          <div class="field field-description">
+            <label for="apraksts">Apraksts</label>
+            <input id="apraksts" name="apraksts" type="text" maxlength="200" required>
+          </div>
+          <div class="field">
+            <label for="summa">Summa EUR</label>
+            <input id="summa" name="summa" type="text" inputmode="decimal" required>
+          </div>
+          <div class="field">
+            <label for="kategorija">Kategorija</label>
+            <select id="kategorija" name="kategorija" required>
+              <option value="Pārtika">Pārtika</option>
+              <option value="Transports">Transports</option>
+              <option value="Mājoklis">Mājoklis</option>
+              <option value="Izklaide">Izklaide</option>
+              <option value="Veselība">Veselība</option>
+              <option value="Cits">Cits</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="datums">Datums</label>
+            <input id="datums" name="datums" type="date" required>
+          </div>
+          <div class="field">
+            <label for="atkartot">Atkārtot</label>
+            <select id="atkartot" name="atkartot">
+              <option value="nav">Nav</option>
+              <option value="nedela">Katru nedēļu</option>
+              <option value="menesis">Katru mēnesi</option>
+            </select>
+          </div>
+        </div>
+        <p id="formas-kluda" class="form-error" role="alert"></p>
+        <button class="button button-primary" type="submit">Pievienot</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="izdevumu-virsraksts">
+      <div class="section-heading">
+        <h2 id="izdevumu-virsraksts">Izdevumi</h2>
+        <button id="eksportet-csv" class="button button-secondary" type="button">Eksportēt CSV</button>
+      </div>
+      <div class="field search-field">
+        <label for="meklesana">Meklēt pēc apraksta</label>
+        <input id="meklesana" type="search" placeholder="Piem., skinkis">
+      </div>
+      <p id="meklesanas-statuss" class="status" aria-live="polite"></p>
+      <ul id="izdevumu-saraksts" class="expense-list"></ul>
+      <div class="total-row">
+        <span>Redzamā saraksta kopsumma</span>
+        <strong id="izdevumu-kopsumma">0,00 €</strong>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="kopsavilkuma-virsraksts">
+      <h2 id="kopsavilkuma-virsraksts">Mēneša kopsavilkums</h2>
+      <div class="field month-field">
+        <label for="menesa-izvele">Mēnesis</label>
+        <select id="menesa-izvele"></select>
+      </div>
+      <p id="kopsavilkuma-statuss" class="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table id="kopsavilkuma-tabula">
+          <thead>
+            <tr>
+              <th>Kategorija</th>
+              <th>Ierakstu skaits</th>
+              <th>Summa</th>
+              <th>Daļa (%)</th>
+            </tr>
+          </thead>
+          <tbody id="kopsavilkuma-rindas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
